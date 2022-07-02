@@ -1,4 +1,6 @@
 ## Tools
+* [JOE](https://joe-editor.sourceforge.io/)  
+JOE is a full featured terminal-based screen editor.
 * [balenaEtcher](https://www.balena.io/etcher/)  
 Flash OS images to SD cards & USB drives, safely and easily.
 * [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)  
