@@ -16,9 +16,3 @@ Assembly completed :D
 <a target="_blank" href="https://twitter.com/emutyworks/status/1537921391299018752"><img src="https://pbs.twimg.com/media/FVfLWsPaAAAUdtP?format=jpg&name=small" width="400"></a>  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1539912027610554375"><img src="https://pbs.twimg.com/media/FV7dV0UUAAAAojG?format=jpg&name=small" width="400"></a>  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1538099007574056960"><img src="https://pbs.twimg.com/media/FVhsyN5UsAAYRLi?format=jpg&name=small" width="400"></a>  
-
-## Tools
-* [balenaEtcher](https://www.balena.io/etcher/)  
-Flash OS images to SD cards & USB drives, safely and easily.
-* [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)  
-A Windows tool for writing images to USB sticks or SD/CF cards.
