@@ -1,6 +1,6 @@
 DevTerm R-01 is the world's first 64-bit RISC-V portable terminal.
 
-[[Create OS image from scratch]]
+[[Create OS image from scratch]]  
 [[Reference]]
 
 * [Shop](https://www.clockworkpi.com/product-page/devterm-kit-r01)
