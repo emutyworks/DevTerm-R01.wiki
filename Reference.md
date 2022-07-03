@@ -1,3 +1,7 @@
+## Patch
+* [DevTerm/Code/kernel](https://github.com/clockworkpi/DevTerm/tree/main/Code/kernel)
+* [DevTerm/Code/patch/d1](https://github.com/clockworkpi/DevTerm/tree/main/Code/patch/d1)
+
 ## Schematics
 * [LCD panel ICNL9707 Datasheet](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/ICNL9707_Datasheet.pdf)
 * [clockwork_Mainboard_V3.14_Schematic.pdf](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/clockwork_Mainboard_V3.14_Schematic.pdf)
