@@ -1,3 +1,8 @@
+## Schematics
+* [LCD panel ICNL9707 Datasheet](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/ICNL9707_Datasheet.pdf)
+* [clockwork_Mainboard_V3.14_Schematic.pdf](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/clockwork_Mainboard_V3.14_Schematic.pdf)
+* [DevTerm_Ext_Schematic Mainboard_V3.14_Schematic pdf](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/clockwork_Mainboard_V3.14_Schematic.pdf)
+
 ## Tools
 * [JOE](https://joe-editor.sourceforge.io/)  
 JOE is a full featured terminal-based screen editor.
