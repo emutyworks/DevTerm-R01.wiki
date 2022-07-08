@@ -1,5 +1,9 @@
 * [Ubuntu](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Ubuntu))
 
+## Forum
+* [DistroIdea: Gentoo for R-01](https://forum.clockworkpi.com/t/distroidea-gentoo-for-r-01/8718)
+* [Rebuild OS for R01](https://forum.clockworkpi.com/t/rebuild-os-for-r01/8609)
+
 ## Tools
 * [WSL2 Installation Guide for Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10) 
 * [LxRunOffline](https://github.com/DDoSolitary/LxRunOffline)  
