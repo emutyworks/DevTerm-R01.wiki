@@ -2,10 +2,6 @@
 
 * [Create DevTerm R01 OS image from scratch](https://github.com/clockworkpi/DevTerm/wiki/Create-DevTerm-R01-OS-image-from-scratch)
 * [Architectures/RISC-V/Allwinner](https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner)
-* [WSL2 Installation Guide for Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10) 
-* [LxRunOffline](https://github.com/DDoSolitary/LxRunOffline)  
-[Ubuntu 21.10(lxrunoffline)](https://lxrunoffline.apphb.com/download/Ubuntu/impish)
-* [balenaEtcher](https://www.balena.io/etcher/)
 
 <a target="_blank" href="https://twitter.com/emutyworks/status/1541733571450179584"><img src="https://pbs.twimg.com/media/FWVV7-nUEAE9zfP?format=jpg&name=small" width="400"></a> 
 ```
