@@ -1,5 +1,7 @@
-[Ubuntu](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Ubuntu))  
-[Gentoo](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Gentoo))  
+* [Gentoo](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Gentoo))  
+I'm in the process of seeing if this is possible.  
+* [Ubuntu](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Ubuntu))  
+This procedure boots but does not work properly. Please read it for reference only.
 
 ## Forum
 * [Rebuild OS for R01](https://forum.clockworkpi.com/t/rebuild-os-for-r01/8609)
