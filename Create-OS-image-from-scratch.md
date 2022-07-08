@@ -1,5 +1,5 @@
-* [Gentoo](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Gentoo))
 * [Ubuntu](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Ubuntu))
+* [Gentoo](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Gentoo))
 
 ## Forum
 * [Rebuild OS for R01](https://forum.clockworkpi.com/t/rebuild-os-for-r01/8609)
