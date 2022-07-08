@@ -7,12 +7,6 @@ This procedure boots but does not work properly. Please read it for reference on
 * [Rebuild OS for R01](https://forum.clockworkpi.com/t/rebuild-os-for-r01/8609)
 * [DistroIdea: Gentoo for R-01](https://forum.clockworkpi.com/t/distroidea-gentoo-for-r-01/8718)
 
-## Tools
-* [WSL2 Installation Guide for Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10) 
-* [LxRunOffline](https://github.com/DDoSolitary/LxRunOffline)  
-[Ubuntu 21.10(lxrunoffline)](https://lxrunoffline.apphb.com/download/Ubuntu/impish)
-* [balenaEtcher](https://www.balena.io/etcher/)
-
 ## Create OS image
 * [Clockwork OS download](http://dl.clockworkpi.com/)
 * [Create DevTerm R01 OS image from scratch](https://github.com/clockworkpi/DevTerm/wiki/Create-DevTerm-R01-OS-image-from-scratch)
@@ -27,3 +21,9 @@ Patch
 * [LCD panel ICNL9707 Datasheet](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/ICNL9707_Datasheet.pdf)
 * [clockwork_Mainboard_V3.14_Schematic.pdf](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/clockwork_Mainboard_V3.14_Schematic.pdf)
 * [DevTerm_Ext_Schematic Mainboard_V3.14_Schematic pdf](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/clockwork_Mainboard_V3.14_Schematic.pdf)
+
+## Tools
+* [WSL2 Installation Guide for Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10) 
+* [LxRunOffline](https://github.com/DDoSolitary/LxRunOffline)  
+[Ubuntu 21.10(lxrunoffline)](https://lxrunoffline.apphb.com/download/Ubuntu/impish)
+* [balenaEtcher](https://www.balena.io/etcher/)
