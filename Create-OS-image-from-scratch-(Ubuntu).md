@@ -1,10 +1,12 @@
 *This procedure boots but does not work properly. Please read it for reference only.
 
+<a target="_blank" href="https://twitter.com/emutyworks/status/1541733571450179584"><img src="https://pbs.twimg.com/media/FWVV7-nUEAE9zfP?format=jpg&name=small" width="400"></a> 
+
 * [Create DevTerm R01 OS image from scratch](https://github.com/clockworkpi/DevTerm/wiki/Create-DevTerm-R01-OS-image-from-scratch)
 * [Architectures/RISC-V/Allwinner](https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner)
-
-<a target="_blank" href="https://twitter.com/emutyworks/status/1541733571450179584"><img src="https://pbs.twimg.com/media/FWVV7-nUEAE9zfP?format=jpg&name=small" width="400"></a> 
 ```
+*This procedure was done with WSL2 (LxRunOffline/Ubuntu 21.10).
+
 - Prepare
 $ sudo apt update
 $ sudo apt install -y gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-user-static
