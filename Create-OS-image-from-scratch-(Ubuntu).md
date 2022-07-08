@@ -1,4 +1,4 @@
-*This procedure boots but does not work properly. Please read it for reference only. :(
+*This procedure boots but does not work properly. Please read it for reference only.
 
 * [Create DevTerm R01 OS image from scratch](https://github.com/clockworkpi/DevTerm/wiki/Create-DevTerm-R01-OS-image-from-scratch)
 * [Architectures/RISC-V/Allwinner](https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner)
