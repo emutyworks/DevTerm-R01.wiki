@@ -8,10 +8,10 @@ DevTerm R-01 is the world's first 64-bit RISC-V portable terminal.
 
 ## Assembly
 <a target="_blank" href="https://twitter.com/emutyworks/status/1535428526735650816"><img src="https://pbs.twimg.com/media/FU7v9KPVUAEE0Aq?format=jpg&name=small" width="400"></a>  
-I started assembling DevTerm R-01 :D  
+I started assembling DevTerm R-01.  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1537890049349787648"><img src="https://pbs.twimg.com/media/FVeu2U2aAAEqkzM?format=jpg&name=small" width="400"></a>  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1537903924812054529"><img src="https://pbs.twimg.com/media/FVe7d7QaIAEnhWs?format=jpg&name=small" width="400"></a>  
-Assembly completed :D  
+Assembly completed.  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1537921391299018752"><img src="https://pbs.twimg.com/media/FVfLWsPaAAAUdtP?format=jpg&name=small" width="400"></a>  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1539912027610554375"><img src="https://pbs.twimg.com/media/FV7dV0UUAAAAojG?format=jpg&name=small" width="400"></a>  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1538099007574056960"><img src="https://pbs.twimg.com/media/FVhsyN5UsAAYRLi?format=jpg&name=small" width="400"></a>  
