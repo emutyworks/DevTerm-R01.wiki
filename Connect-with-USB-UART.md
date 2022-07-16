@@ -1,5 +1,4 @@
-It fails if the USB cable is long. :(  
-
-<a target="_blank" href="https://twitter.com/emutyworks/status/1546571881611857920"><img src="https://pbs.twimg.com/media/FXaFxmRUEAA7Erv?format=jpg&name=small" width="400"></a>  
-<a target="_blank" href="https://twitter.com/emutyworks/status/1546571881611857920"><img src="https://pbs.twimg.com/media/FXaFxmVVQAAPviT?format=jpg&name=small" width="400"></a>  
-<a target="_blank" href="https://twitter.com/emutyworks/status/1546571881611857920"><img src="https://pbs.twimg.com/media/FXaF0dPVUAArZvb?format=png&name=small" width="600"></a>  
+[Cablecc USB 2.0 (Type-A - Micro-B) Data Flat Slim FPC Cable](https://amazon.co.jp/gp/product/B095LV3Q9P/)  
+<a target="_blank" href="https://twitter.com/emutyworks/status/1548213200394473473"><img src="https://pbs.twimg.com/media/FXxaFO4VEAEcJCP?format=jpg&name=small" width="400"></a>  
+115200bps 8/N/1  
+<a target="_blank" href="https://twitter.com/emutyworks/status/1548213200394473473"><img src="https://pbs.twimg.com/media/FXxaFOEUIAEZp8_?format=jpg&name=large" width="600"></a>  
