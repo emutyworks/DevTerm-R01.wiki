@@ -1,6 +1,7 @@
 *This is a memorandum of trial and error. 
 
 * https://wiki.freebsd.org/riscv
+* https://github.com/freebsd-riscv/freebsd
 
 ## Build kernel and boot with QEMU
 ```
