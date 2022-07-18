@@ -20,8 +20,20 @@ $ ./configure --prefix=$PREFIX
 $ gmake -j16 freebsd
 $ cd ..
 
+- Get source
 $ svn co http://svn.freebsd.org/base/head freebsd-riscv
 $ cd freebsd-riscv
 
+- Build world
+$ export CROSS_BINUTILS_PREFIX=$PREFIX/riscv64-unknown-freebsd13.1/bin/; \
+export CROSS_COMPILER_PREFIX=$PREFIX/bin/riscv64-unknown-freebsd13.1-; \
+export XCC=${CROSS_COMPILER_PREFIX}gcc; \
+export XCXX=${CROSS_COMPILER_PREFIX}c++; \
+export XCPP=${CROSS_COMPILER_PREFIX}cpp; \
+export STRIPBIN=${CROSS_COMPILER_PREFIX}strip; \
+export X_COMPILER_TYPE gcc;
+$ sudo make TARGET_ARCH=riscv64 buildworld
 
+- Build FreeBSD kernel
+$ sudo make TARGET_ARCH=riscv64 KERNCONF=QEMU buildkernel
 ```
