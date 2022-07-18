@@ -2,17 +2,19 @@
 
 ## Build kernel and boot with QEMU
 https://wiki.freebsd.org/riscv  
-https://github.com/freebsd-riscv/freebsd  
 [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)  
+https://github.com/tekkamanninja/opensbi  
 ```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
 - Prepare
-$ sudo pkg install git gawk gsed gmake texinfo subversion
+$ sudo pkg install -y git gawk gsed gmake texinfo subversion
+$ sudo pkg install -y opensbi u-boot-qemu-riscv64 qemu
+$ sudo pkg install -y riscv64-gcc9 riscv64-binutils
+$ sudo pkg install -y devel/riscv64-none-elf-gcc riscv64-none-elf-gcc
 
 - Install External GCC Toolchain
 $ export PREFIX=$HOME/riscv
-$ sudo pkg install -y riscv64-gcc9 riscv64-binutils
 $ git clone https://github.com/freebsd-riscv/riscv-gnu-toolchain
 $ cd riscv-gnu-toolchain
 $ git submodule update --init --recursive
@@ -36,4 +38,34 @@ $ sudo make TARGET_ARCH=riscv64 buildworld
 
 - Build FreeBSD kernel
 $ sudo make TARGET_ARCH=riscv64 KERNCONF=QEMU buildkernel
+$ cd ..
+
+- Bootloader
+$ git clone https://github.com/tekkamanninja/opensbi 
+$ cd opensbi
+$ gmake CROSS_COMPILE=riscv64-none-elf- PLATFORM=generic
+$ cd ..
+
+$ cd freebsd-riscv
+$ export DESTDIR=$HOME/riscv-world
+$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
+$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
+$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel
+
+- Build a complete rootfs image to run in QEMU
+$ cd $DESTDIR
+$ sed -E 's/time=[0-9\.]+$//' METALOG > METALOG.new
+$ mv METALOG.new METALOG
+$ echo 'hostname="qemu"' > etc/rc.conf
+$ echo "/dev/vtbd0        /       ufs     rw      1       1" > etc/fstab
+$ echo "./etc/fstab type=file uname=root gname=wheel mode=0644" >> METALOG
+$ echo "./etc/rc.conf type=file uname=root gname=wheel mode=0644" >> METALOG
+$ makefs -D -f 1000000 -o version=2 -s 10g riscv.img METALOG
+
+- Run QEMU
+$ qemu-system-riscv64 -machine virt -m 2048M -smp 2 -nographic \
+    -kernel boot/kernel -bios ../opensbi/firmware -drive file=riscv.img,format=raw,id=hd0 \
+    -device virtio-blk-device,drive=hd0 \
+    -netdev user,id=net0,ipv6=off,hostfwd=tcp::8022-:22 \
+    -device virtio-net-device,netdev=net0
 ```
