@@ -3,7 +3,6 @@
 ## Build kernel and boot with QEMU
 https://wiki.freebsd.org/riscv  
 [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)  
-https://github.com/tekkamanninja/opensbi  
 ```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
@@ -68,7 +67,7 @@ $ sudo make TARGET_ARCH=riscv64 KERNCONF=QEMU buildkernel
 $ cd ..
 
 - Bootloader
-$ git clone https://github.com/tekkamanninja/opensbi 
+$ git clone https://github.com/riscv/opensbi.git
 $ cd opensbi
 $ gmake CROSS_COMPILE=riscv64-none-elf- PLATFORM=generic
 $ cd ..
