@@ -8,16 +8,31 @@ https://github.com/tekkamanninja/opensbi
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
 - Prepare
-$ sudo pkg install -y git gawk gsed gmake texinfo subversion
-$ sudo pkg install -y opensbi u-boot-qemu-riscv64 qemu
-$ sudo pkg install -y riscv64-gcc9 riscv64-binutils
-$ sudo pkg install -y devel/riscv64-none-elf-gcc riscv64-none-elf-gcc
+$ sudo pkg install -y git gmake subversion \
+bison gmp mpfr mpc gawk gsed pkgconf texinfo \
+opensbi u-boot-qemu-riscv64 qemu riscv64-gcc9 riscv64-binutils \
+devel/riscv64-none-elf-gcc riscv64-none-elf-gcc
 
 - Install External GCC Toolchain
 $ export PREFIX=$HOME/riscv
 $ git clone https://github.com/freebsd-riscv/riscv-gnu-toolchain
 $ cd riscv-gnu-toolchain
 $ git submodule update --init --recursive
+
+  [How to deal with this error]
+  ----------
+  fatal: unable to connect to github.com:
+  github.com[0: 13.114.40.48]: errno=Operation timed out
+  fatal: clone of 'git://github.com/rth7680/qemu-palcode.git' into submodule path 'riscv-gnu-toolchain/riscv-qemu/roms/qemu-palcode' failed
+  Failed to clone 'roms/qemu-palcode' a second time, aborting
+  fatal: Failed to recurse into submodule path 'riscv-qemu'
+  ----------
+
+  $ cd riscv-qemu/roms/
+  $ git clone https://github.com/rth7680/qemu-palcode.git
+  $ cd ../..
+  $ git submodule update --init --recursive
+
 $ ./configure --prefix=$PREFIX
 $ gmake -j16 freebsd
 $ cd ..
