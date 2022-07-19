@@ -8,10 +8,22 @@ https://github.com/tekkamanninja/opensbi
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
 - Prepare
-$ sudo pkg install -y git gmake subversion \
+$ sudo pkg install -y git gmake subversion gcc wget\
 bison gmp mpfr mpc gawk gsed pkgconf texinfo \
 opensbi u-boot-qemu-riscv64 qemu riscv64-gcc9 riscv64-binutils \
 devel/riscv64-none-elf-gcc riscv64-none-elf-gcc
+
+  [Change shell to bash] *"/bin/sh" gives an error in gmake of "riscv-gnu-toolchain".
+  $ echo $SHELL
+  ----------
+  /bin/sh
+  ----------
+  $ sudo pkg install bash
+  $ chsh -s /usr/local/bin/bash <user name>
+  $ echo $SHELL
+  ----------
+  /usr/local/bin/bash
+  ----------
 
 - Install External GCC Toolchain
 $ export PREFIX=$HOME/riscv
