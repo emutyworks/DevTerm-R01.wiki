@@ -30,7 +30,7 @@ $ git submodule update --init --recursive
 
   $ cd riscv-qemu/roms/
   $ git clone https://github.com/rth7680/qemu-palcode.git
-  $ cd ../..
+  $ cd ~/riscv-gnu-toolchain/
   $ git submodule update --init --recursive
 
 $ ./configure --prefix=$PREFIX
