@@ -79,9 +79,9 @@ $ cd ..
 
 $ cd freebsd-riscv
 $ export DESTDIR=$HOME/riscv-world
-$ sudo make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
-$ sudo make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
-$ sudo make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel KERNCONF=QEMU 
+$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
+$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
+$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel KERNCONF=QEMU 
 
 - Build a complete rootfs image to run in QEMU
 $ cd $DESTDIR
