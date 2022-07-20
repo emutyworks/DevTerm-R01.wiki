@@ -1,6 +1,7 @@
 *This is a memorandum of trial and error. 
 
-The first step. Succeeded in building kernel and booting with QEMU. :D
+The first step. Succeeded in building kernel and booting with QEMU. :D  
+<a target="_blank" href="https://twitter.com/emutyworks/status/1549672425163354118"><img src="https://pbs.twimg.com/media/FYGKS5FVQAAYLC2?format=png&name=small" width="400"></a> 
 
 ## Build kernel and boot with QEMU
 * https://wiki.freebsd.org/riscv
