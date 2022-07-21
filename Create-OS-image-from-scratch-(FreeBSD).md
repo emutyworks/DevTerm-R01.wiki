@@ -1,5 +1,5 @@
 * [[Build kernel and boot with QEMU]]  
-The first step. Succeeded in building kernel and booting with QEMU. :D  
+First step. Succeeded in building kernel and booting with QEMU. :D  
 
 ## Build kernel and boot with DevTerm R-01
 *This is a memorandum of trial and error.  
