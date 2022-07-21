@@ -1,11 +1,12 @@
 * [[Build kernel and boot with QEMU]]  
-First step. Succeeded in building kernel and booting with QEMU. :D  
 
 ## Build kernel and boot with DevTerm R-01
 *This is a memorandum of trial and error.  
 
+I'm trying to boot with DevTerm R-01 :D  
 First, goal is to boot.  
-Next, we plan to port device drivers and so on. :D  
+Next, we plan to port device drivers and so on.
+
 ##
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
