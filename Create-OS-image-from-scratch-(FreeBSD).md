@@ -1,11 +1,12 @@
-[[Build kernel and boot with QEMU]]  
+* [[Build kernel and boot with QEMU]]  
+The first step. Succeeded in building kernel and booting with QEMU. :D  
 
+## Build kernel and boot with DevTerm R-01
 *This is a memorandum of trial and error.  
 
 First, goal is to boot.  
 Next, we plan to port device drivers and so on. :D  
 
-## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * RISC-V Open Source Supervisor Binary Interface (OpenSBI)  
