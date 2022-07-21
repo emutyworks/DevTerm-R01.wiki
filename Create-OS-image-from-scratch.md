@@ -1,4 +1,4 @@
-* [FreeBSD](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(FreeBSD))
+* [FreeBSD](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(FreeBSD)) I'm trying to boot with DevTerm R-01 :D
 * [Ubuntu](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Ubuntu))
 * [Gentoo](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Gentoo))
 
