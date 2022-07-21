@@ -74,6 +74,7 @@ $ cd opensbi
 $ gmake CROSS_COMPILE=riscv64-none-elf- PLATFORM=generic
 $ cd ..
 
+- Install FreeBSD world and kernel
 $ cd freebsd-riscv
 $ export DESTDIR=$HOME/riscv-world
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
