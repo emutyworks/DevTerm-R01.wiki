@@ -1,13 +1,22 @@
-*This is a memorandum of trial and error. 
+[[Build kernel and boot with QEMU]]  
 
-The first step. Succeeded in building kernel and booting with QEMU. :D  
-<a target="_blank" href="https://twitter.com/emutyworks/status/1549685711699210240"><img src="https://pbs.twimg.com/media/FYGWy_EUUAAuC39?format=png&name=small" width="400"></a> 
+*This is a memorandum of trial and error.  
 
-## Build kernel and boot with QEMU
+First, goal is to boot.  
+Next, we plan to port device drivers and so on. :D  
+
+## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * RISC-V Open Source Supervisor Binary Interface (OpenSBI)  
 https://github.com/tekkamanninja/opensbi
+* https://wiki.freebsd.org/riscv/QEMU  
+Generate a root filesystem  
+Create EFI partition  
+Create Image File  
+* https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner  
+Firmware Build order
+* https://wiki.freebsd.org/UEFI
 ```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
@@ -68,37 +77,25 @@ export X_COMPILER_TYPE gcc;
 $ sudo make TARGET_ARCH=riscv64 buildworld
 
 - Build FreeBSD kernel
-$ sudo make TARGET_ARCH=riscv64 KERNCONF=QEMU buildkernel
+$ sudo make TARGET_ARCH=riscv64 buildkernel
 $ cd ..
 
 - Bootloader
-$ git clone https://github.com/tekkamanninja/opensbi
+$ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
 $ cd opensbi
-$ gmake CROSS_COMPILE=riscv64-none-elf- PLATFORM=generic
+$ gmake CROSS_COMPILE=riscv64-none-elf- PLATFORM=generic FW_PIC=y BUILD_INFO=y
 $ cd ..
 
 $ cd freebsd-riscv
 $ export DESTDIR=$HOME/riscv-world
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
-$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel KERNCONF=QEMU 
+$ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel
 
-- Build a complete rootfs image to run in QEMU
-$ cd $DESTDIR
-$ sed -E 's/time=[0-9\.]+$//' METALOG > METALOG.new
-$ mv METALOG.new METALOG
-$ echo 'hostname="qemu"' > etc/rc.conf
-$ echo "/dev/vtbd0        /       ufs     rw      1       1" > etc/fstab
-$ echo "./etc/fstab type=file uname=root gname=wheel mode=0644" >> METALOG
-$ echo "./etc/rc.conf type=file uname=root gname=wheel mode=0644" >> METALOG
-$ sudo makefs -D -f 1000000 -o version=2 -s 10g riscv.img METALOG
+---
+https://wiki.freebsd.org/riscv/QEMU  
+Generate a root filesystem  
+Create EFI partition  
+Create Image File
 
-- Run QEMU
-$ sudo qemu-system-riscv64 -nographic -machine virt -m 2048M -smp 2 \
-    -kernel $DESTDIR/boot/kernel/kernel \
-    -bios $HOME/opensbi/build/platform/generic/firmware/fw_dynamic.bin \
-    -drive file=$DESTDIR/riscv.img,format=raw,id=hd0 \
-    -device virtio-blk-device,drive=hd0 \
-    -netdev tap,ifname=tap0,script=no,id=net0 \
-    -device virtio-net-device,netdev=net0
 ```
