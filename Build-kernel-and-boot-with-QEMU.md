@@ -3,8 +3,8 @@ Succeeded in building kernel and booting with QEMU. :D
 
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
-* RISC-V Open Source Supervisor Binary Interface (OpenSBI)  
-https://github.com/tekkamanninja/opensbi
+* https://github.com/tekkamanninja/opensbi  
+RISC-V Open Source Supervisor Binary Interface (OpenSBI)
 ```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
