@@ -1,4 +1,4 @@
-First step. Succeeded in building kernel and booting with QEMU. :D  
+Succeeded in building kernel and booting with QEMU. :D  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1549685711699210240"><img src="https://pbs.twimg.com/media/FYGWy_EUUAAuC39?format=png&name=small" width="400"></a> 
 
 ## Build kernel and boot with QEMU
