@@ -1,7 +1,6 @@
 Succeeded in building kernel and booting with QEMU. :D  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1549685711699210240"><img src="https://pbs.twimg.com/media/FYGWy_EUUAAuC39?format=png&name=small" width="400"></a> 
 
-## Build kernel and boot with QEMU
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * RISC-V Open Source Supervisor Binary Interface (OpenSBI)  
