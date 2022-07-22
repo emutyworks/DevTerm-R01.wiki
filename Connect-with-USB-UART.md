@@ -5,4 +5,4 @@
 
 I did a boot test but it failed. :( I will continue to challenge.  
 [[Create OS image from scratch (FreeBSD)]]  
-<a target="_blank" href="https://twitter.com/emutyworks/status/1550406664557187072"><img src="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"></a>  
+<a target="_blank" href="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"><img src="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"></a>  
