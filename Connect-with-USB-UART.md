@@ -2,3 +2,7 @@
 <a target="_blank" href="https://twitter.com/emutyworks/status/1548213200394473473"><img src="https://pbs.twimg.com/media/FXxaFO4VEAEcJCP?format=jpg&name=small" width="400"></a>  
 115200bps 8/N/1  
 <a target="_blank" href="https://twitter.com/emutyworks/status/1548213200394473473"><img src="https://pbs.twimg.com/media/FXxaFOEUIAEZp8_?format=jpg&name=large" width="600"></a>  
+
+I did a boot test but it failed. :( I will continue to challenge.  
+[[Create OS image from scratch (FreeBSD)]]  
+<a target="_blank" href="https://twitter.com/emutyworks/status/1550406664557187072"><img src="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"></a>  
