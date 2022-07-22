@@ -1,4 +1,4 @@
-* [[Build kernel and boot with QEMU]]  
+[[Build kernel and boot with QEMU]]  
 
 ## Build kernel and boot with DevTerm R-01
 *This is a memorandum of trial and error.  
