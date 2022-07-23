@@ -1,4 +1,4 @@
-* [[Build kernel and boot with QEMU]]  
+[[Build kernel and boot with QEMU]]  
 
 *This is a memorandum of trial and error.  
 
