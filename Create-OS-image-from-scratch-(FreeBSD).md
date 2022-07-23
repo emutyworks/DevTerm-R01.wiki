@@ -14,6 +14,7 @@ I did a boot test but it failed. :( I will continue to challenge.
 ## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
+* https://wiki.freebsd.org/riscv/QEMU
 * https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
 * https://github.com/tekkamanninja/opensbi
 ```
