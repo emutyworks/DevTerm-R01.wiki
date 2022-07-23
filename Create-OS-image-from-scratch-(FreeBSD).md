@@ -1,13 +1,16 @@
-[[Build kernel and boot with QEMU]]  
+* [[Build kernel and boot with QEMU]]  
 
-## Build kernel and boot with DevTerm R-01
 *This is a memorandum of trial and error.  
 
 I'm trying to boot with DevTerm R-01 :D  
 First, goal is to boot.  
-Next, we plan to port device drivers and so on.
+Next, we plan to port device drivers and so on.  
 
-##
+I did a boot test but it failed. :( I will continue to challenge.  
+[[Connect with USB UART]]  
+<a target="_blank" href="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"><img src="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"></a>  
+
+## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * RISC-V Open Source Supervisor Binary Interface (OpenSBI)  
