@@ -8,7 +8,7 @@ Next, we plan to port device drivers and so on.
 
 I did a boot test but it failed. :( I will continue to challenge.  
 [[Connect with USB UART]]  
-<a target="_blank" href="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"><img src="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"></a>  
+<a target="_blank" href="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"><img src="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large" width="500"></a>  
 
 ## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
