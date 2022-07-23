@@ -14,15 +14,8 @@ I did a boot test but it failed. :( I will continue to challenge.
 ## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
-* RISC-V Open Source Supervisor Binary Interface (OpenSBI)  
-https://github.com/tekkamanninja/opensbi
-* https://wiki.freebsd.org/riscv/QEMU  
-Generate a root filesystem  
-Create EFI partition  
-Create Image File  
-* https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner  
-Firmware Build order
-* https://wiki.freebsd.org/UEFI
+* https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
+* https://github.com/tekkamanninja/opensbi
 ```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
@@ -97,11 +90,66 @@ $ export DESTDIR=$HOME/riscv-world
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel
+```
 
----
-https://wiki.freebsd.org/riscv/QEMU  
-Generate a root filesystem  
-Create EFI partition  
-Create Image File
+<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
+" width="700">  
+(Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
+
+```
+*This procedure was done with Ubuntu 22.04(Windows 10 Pro/Hyper-V).
+
+- Prepare
+$ sudo apt update
+$ sudo apt install -y gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-user-static
+$ sudo apt install -y build-essential bison flex swig python3-dev libssl-dev bzip2 libncurses5-dev libncursesw5-dev
+
+- SPL(Boot0)
+$ git clone https://github.com/smaeul/sun20i_d1_spl
+$ cd sun20i_d1_spl
+$ git checkout origin/mainline
+$ make CROSS_COMPILE=riscv64-linux-gnu- p=sun20iw1p1 mmc
+$ cd ..
+
+- OpenSBI
+$ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
+$ cd opensbi
+$ CROSS_COMPILE=riscv64-linux-gnu- PLATFORM=generic FW_PIC=y BUILD_INFO=y make
+$ cd ..
+
+- U-boot
+$ git clone https://github.com/tekkamanninja/u-boot -b allwinner_d1
+$ cd u-boot
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_defconfig
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
+----------
+Deveice Drivers --->
+  MMC Host controller Support  --->
+    [*] Poll for broken card detection case
+----------
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv u-boot.bin u-boot.dtb
+
+- Build u-boot.toc1
+$ vi toc1.cfg
+----------
+[opensbi]
+file = fw_dynamic.bin
+addr = 0x40000000
+[dtb]
+file = u-boot.dtb
+addr = 0x44000000
+[u-boot]
+file = u-boot.bin
+addr = 0x4a000000
+----------
+$ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
+$ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
+
+- Transfer this file to FreeBSD
+sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin
+u-boot/u-boot.toc1
+```
+```
+*This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
 ```
