@@ -47,7 +47,8 @@ $ git submodule update --init --recursive
   ----------
   fatal: unable to connect to github.com:
   github.com[0: 13.114.40.48]: errno=Operation timed out
-  fatal: clone of 'git://github.com/rth7680/qemu-palcode.git' into submodule path 'riscv-gnu-toolchain/riscv-qemu/roms/qemu-palcode' failed
+  fatal: clone of 'git://github.com/rth7680/qemu-palcode.git' into submodule
+   path 'riscv-gnu-toolchain/riscv-qemu/roms/qemu-palcode' failed
   Failed to clone 'roms/qemu-palcode' a second time, aborting
   fatal: Failed to recurse into submodule path 'riscv-qemu'
   ----------
