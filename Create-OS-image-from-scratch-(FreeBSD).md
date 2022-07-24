@@ -7,10 +7,6 @@ I'm trying to boot with DevTerm R-01 :D
 First, goal is to boot.  
 Next, we plan to port device drivers and so on.  
 
-I did a boot test but it failed. :( I will continue to challenge.  
-[[Connect with USB UART]]  
-<a target="_blank" href="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large"><img src="https://pbs.twimg.com/media/FYQmi7DUYAAg51w?format=png&name=large" width="500"></a>  
-
 ## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
@@ -79,19 +75,44 @@ $ sudo make TARGET_ARCH=riscv64 buildworld
 
 - Build FreeBSD kernel
 $ sudo make TARGET_ARCH=riscv64 buildkernel
-$ cd ..
 
-- Bootloader
-$ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
-$ cd opensbi
-$ gmake CROSS_COMPILE=riscv64-none-elf- PLATFORM=generic FW_PIC=y BUILD_INFO=y
-$ cd ..
-
+- Create root partition
 $ cd freebsd-riscv
 $ export DESTDIR=$HOME/riscv-world
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel
+
+$ cd $DESTDIR
+$ echo "/dev/gpt/rootfs         /               ufs     rw,noatime      1       1" >> etc/fstab
+$ echo "/dev/gpt/swapfs         none            swap    sw              0       0" >> etc/fstab
+$ echo "hostname=devtermR01" > etc/rc.conf
+$ echo "./etc/fstab type=file uname=root gname=wheel mode=0644" >> METALOG
+$ echo "./etc/rc.conf type=file uname=root gname=wheel mode=0644" >> METALOG
+$ makefs -B little \
+    -o label=rootfs -o version=2 -o softupdates=1 \
+    -D -s 3g \
+    rootfs.ufs METALOG
+
+- Create EFI partition
+$ export EFIDIR=$HOME/efistage
+$ mkdir -p $EFIDIR/EFI/BOOT/
+$ cp $DESTDIR/boot/loader.efi $EFIDIR/EFI/BOOT/BOOTRISCV64.EFI
+$ makefs -t msdos \
+    -o fat_type=32 -o sectors_per_cluster=1 -o volume_label=EFISYS \
+    -s 50m \
+    efi.part $EFIDIR
+
+- Create Image File
+$ truncate -s 35651584 raw.img
+$ mkimg -s gpt -f raw \
+    -p mbr:=raw.img \
+    -p efi:=efi.part \
+    -p freebsd-ufs/rootfs:=rootfs.ufs \
+    -o riscv.img
+
+- Transfer this file to Ubuntu
+riscv-world/riscv.img
 ```
 
 <img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
@@ -147,11 +168,18 @@ addr = 0x4a000000
 $ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
 $ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
 
-- Transfer this file to FreeBSD
-sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin
-u-boot/u-boot.toc1
-```
-```
-*This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
+- Create Image File
+$  fdisk -l riscv.img
+----------
+Device      Start     End Sectors Size Type
+riscv.img1      3   69634   69632  34M MBR partition scheme
+riscv.img2  69635  172034  102400  50M EFI System
+riscv.img3 172035 6463490 6291456   3G FreeBSD UFS
+----------
+$ d=$(sudo losetup --show -f -P riscv.img); \
+sudo dd if=sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin of=${d} bs=512 seek=16; \
+sudo dd if=u-boot/u-boot.toc1 of=${d} bs=512 seek=32800; \
+sudo losetup -D ${d};
 
+*Please flash "riscv.img" to Micro SD Card with balenaEtcher.
 ```
