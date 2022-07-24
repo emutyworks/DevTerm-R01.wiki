@@ -3,10 +3,14 @@
 ##
 *This is a memorandum of trial and error.  
 
-I'm trying to boot with DevTerm R-01 :D  
+I'm trying to boot with DevTerm R-01.  
 First, goal is to boot.  
 Next, we plan to port device drivers and so on.  
 
+It was a little successful. :D  
+[[Connect with USB UART]]  
+<a target="_blank" href="https://pbs.twimg.com/media/FYZae4NUEAAti68?format=png&name=large"><img src="https://pbs.twimg.com/media/FYZae4NUEAAti68?format=png&name=large" width="500"></a>  
+ 
 ## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
