@@ -117,6 +117,10 @@ $ mkimg -s gpt -f raw \
 
 - Transfer this file to Ubuntu
 riscv-world/riscv.img
+
+- memo
+freebsd-riscv/stand/defaults/loader.conf
+https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
 ```
 
 <img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
@@ -173,7 +177,7 @@ $ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
 $ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
 
 - Create Image File
-$  fdisk -l riscv.img
+$ fdisk -l riscv.img
 ----------
 Device      Start     End Sectors Size Type
 riscv.img1      3   69634   69632  34M MBR partition scheme
