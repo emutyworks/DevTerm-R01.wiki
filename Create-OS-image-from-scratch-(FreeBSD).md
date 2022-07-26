@@ -141,10 +141,6 @@ $ sudo make TARGET_ARCH=riscv64 buildkernel
 
 - Create root partition
 $ cd freebsd-riscv
-$ vi stand/defaults/loader.conf
-----------
-currdev="disk0p3"
-----------
 $ export DESTDIR=$HOME/riscv-world
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
