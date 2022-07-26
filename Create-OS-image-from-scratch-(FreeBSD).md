@@ -17,6 +17,7 @@ It was a little successful. :D
 * https://wiki.freebsd.org/riscv/QEMU
 * https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
 * https://github.com/tekkamanninja/opensbi
+* https://www.freebsd.org/cgi/man.cgi?loader(8)
 ```
 *This procedure was done with Ubuntu 22.04(Windows 10 Pro/Hyper-V).
 
@@ -140,6 +141,10 @@ $ sudo make TARGET_ARCH=riscv64 buildkernel
 
 - Create root partition
 $ cd freebsd-riscv
+$ vi stand/defaults/loader.conf
+----------
+currdev="disk0p3"
+----------
 $ export DESTDIR=$HOME/riscv-world
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
@@ -160,6 +165,11 @@ $ makefs -B little \
 $ export EFIDIR=$HOME/efistage
 $ mkdir -p $EFIDIR/EFI/BOOT/
 $ cp $DESTDIR/boot/loader.efi $EFIDIR/EFI/BOOT/BOOTRISCV64.EFI
+$ mkdir -p $EFIDIR/EFI/FreeBSD/
+$ vi $EFIDIR/EFI/FreeBSD/loader.env
+----------
+rootdev=disk0p3
+----------
 $ makefs -t msdos \
     -o fat_type=32 -o sectors_per_cluster=1 -o volume_label=EFISYS \
     -s 50m \
@@ -191,5 +201,6 @@ $ sudo mdconfig -d -u 0
 
 - memo
 https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
+https://www.freebsd.org/cgi/man.cgi?loader(8)
 freebsd-riscv/stand/defaults/loader.conf
 ```
