@@ -1,6 +1,4 @@
-* [FreeBSD](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(FreeBSD)) I'm trying to boot with DevTerm R-01 :D
-* [Ubuntu](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Ubuntu))
-* [Gentoo](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(Gentoo))
+* [[Create-OS-image-from-scratch-(FreeBSD)]]
 
 ## Forum
 * [Rebuild OS for R01](https://forum.clockworkpi.com/t/rebuild-os-for-r01/8609)
