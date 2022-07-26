@@ -1,4 +1,4 @@
-* [[Create-OS-image-from-scratch-(FreeBSD)]]
+* [Create OS image from scratch (FreeBSD)](https://github.com/emutyworks/DevTerm-R01/wiki/Create-OS-image-from-scratch-(FreeBSD))
 
 ## Forum
 * [Rebuild OS for R01](https://forum.clockworkpi.com/t/rebuild-os-for-r01/8609)
