@@ -69,10 +69,6 @@ $ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
 - Transfer this file to FreeBSD
 sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin
 u-boot/u-boot.toc1
-
-- memo
-https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
-freebsd-riscv/stand/defaults/loader.conf
 ```
 
 <img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
@@ -192,4 +188,8 @@ $ sudo dd if=../u-boot.toc1 of=/dev/md0 bs=512 seek=32800
 $ sudo mdconfig -d -u 0
 
 *Please flash "riscv.img" to Micro SD Card with balenaEtcher.
+
+- memo
+https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
+freebsd-riscv/stand/defaults/loader.conf
 ```
