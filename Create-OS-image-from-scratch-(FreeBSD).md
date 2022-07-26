@@ -18,6 +18,68 @@ It was a little successful. :D
 * https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
 * https://github.com/tekkamanninja/opensbi
 ```
+*This procedure was done with Ubuntu 22.04(Windows 10 Pro/Hyper-V).
+
+- Prepare
+$ sudo apt update
+$ sudo apt install -y gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-user-static
+$ sudo apt install -y build-essential bison flex swig python3-dev libssl-dev bzip2 libncurses5-dev libncursesw5-dev
+
+- SPL(Boot0)
+$ git clone https://github.com/smaeul/sun20i_d1_spl
+$ cd sun20i_d1_spl
+$ git checkout origin/mainline
+$ make CROSS_COMPILE=riscv64-linux-gnu- p=sun20iw1p1 mmc
+$ cd ..
+
+- OpenSBI
+$ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
+$ cd opensbi
+$ CROSS_COMPILE=riscv64-linux-gnu- PLATFORM=generic FW_PIC=y BUILD_INFO=y make
+$ cd ..
+
+- U-boot
+$ git clone https://github.com/tekkamanninja/u-boot -b allwinner_d1
+$ cd u-boot
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_defconfig
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
+----------
+Deveice Drivers --->
+  MMC Host controller Support  --->
+    [*] Poll for broken card detection case
+----------
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv u-boot.bin u-boot.dtb
+
+- Build u-boot.toc1
+$ vi toc1.cfg
+----------
+[opensbi]
+file = fw_dynamic.bin
+addr = 0x40000000
+[dtb]
+file = u-boot.dtb
+addr = 0x44000000
+[u-boot]
+file = u-boot.bin
+addr = 0x4a000000
+----------
+$ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
+$ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
+
+- Transfer this file to FreeBSD
+sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin
+u-boot/u-boot.toc1
+
+- memo
+https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
+freebsd-riscv/stand/defaults/loader.conf
+```
+
+<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
+" width="700">  
+(Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
+
+```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
 - Prepare
@@ -115,79 +177,19 @@ $ mkimg -s gpt -f raw \
     -p freebsd-ufs/rootfs:=rootfs.ufs \
     -o riscv.img
 
-- Transfer this file to Ubuntu
-riscv-world/riscv.img
-
-- memo
-freebsd-riscv/stand/defaults/loader.conf
-https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
-```
-
-<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
-" width="700">  
-(Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
-
-```
-*This procedure was done with Ubuntu 22.04(Windows 10 Pro/Hyper-V).
-
-- Prepare
-$ sudo apt update
-$ sudo apt install -y gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-user-static
-$ sudo apt install -y build-essential bison flex swig python3-dev libssl-dev bzip2 libncurses5-dev libncursesw5-dev
-
-- SPL(Boot0)
-$ git clone https://github.com/smaeul/sun20i_d1_spl
-$ cd sun20i_d1_spl
-$ git checkout origin/mainline
-$ make CROSS_COMPILE=riscv64-linux-gnu- p=sun20iw1p1 mmc
-$ cd ..
-
-- OpenSBI
-$ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
-$ cd opensbi
-$ CROSS_COMPILE=riscv64-linux-gnu- PLATFORM=generic FW_PIC=y BUILD_INFO=y make
-$ cd ..
-
-- U-boot
-$ git clone https://github.com/tekkamanninja/u-boot -b allwinner_d1
-$ cd u-boot
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_defconfig
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
+- Add SPL(Boot0)/U-boot to Image File
+$ sudo mdconfig -a -t vnode -f riscv.img -u 0
+$ ls -la /dev/md*
 ----------
-Deveice Drivers --->
-  MMC Host controller Support  --->
-    [*] Poll for broken card detection case
+crw-r-----  1 root  operator  0x6d Jul 26 02:47 /dev/md0
+crw-r-----  1 root  operator  0x6f Jul 26 02:47 /dev/md0p1
+crw-r-----  1 root  operator  0x70 Jul 26 02:47 /dev/md0p2
+crw-r-----  1 root  operator  0x71 Jul 26 02:47 /dev/md0p3
+crw-------  1 root  wheel      0xc Jul 23 20:36 /dev/mdctl
 ----------
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv u-boot.bin u-boot.dtb
-
-- Build u-boot.toc1
-$ vi toc1.cfg
-----------
-[opensbi]
-file = fw_dynamic.bin
-addr = 0x40000000
-[dtb]
-file = u-boot.dtb
-addr = 0x44000000
-[u-boot]
-file = u-boot.bin
-addr = 0x4a000000
-----------
-$ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
-$ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
-
-- Create Image File
-$ fdisk -l riscv.img
-----------
-Device      Start     End Sectors Size Type
-riscv.img1      3   69634   69632  34M MBR partition scheme
-riscv.img2  69635  172034  102400  50M EFI System
-riscv.img3 172035 6463490 6291456   3G FreeBSD UFS
-----------
-$ d=$(sudo losetup --show -f -P riscv.img); \
-sudo dd if=sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin of=${d} bs=512 seek=16; \
-sudo dd if=u-boot/u-boot.toc1 of=${d} bs=512 seek=32800; \
-sudo losetup -D ${d};
+$ sudo dd if=../boot0_sdcard_sun20iw1p1.bin of=/dev/md0 bs=512 seek=16
+$ sudo dd if=../u-boot.toc1 of=/dev/md0 bs=512 seek=32800
+$ sudo mdconfig -d -u 0
 
 *Please flash "riscv.img" to Micro SD Card with balenaEtcher.
 ```
