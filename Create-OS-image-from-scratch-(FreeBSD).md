@@ -17,7 +17,6 @@ It was a little successful. :D
 * https://wiki.freebsd.org/riscv/QEMU
 * https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
 * https://github.com/tekkamanninja/opensbi
-* https://www.freebsd.org/cgi/man.cgi?loader(8)
 ```
 *This procedure was done with Ubuntu 22.04(Windows 10 Pro/Hyper-V).
 
@@ -194,9 +193,14 @@ $ sudo dd if=../u-boot.toc1 of=/dev/md0 bs=512 seek=32800
 $ sudo mdconfig -d -u 0
 
 *Please flash "riscv.img" to Micro SD Card with balenaEtcher.
-
-- memo
-https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
-https://www.freebsd.org/cgi/man.cgi?loader(8)
-freebsd-riscv/stand/defaults/loader.conf
 ```
+
+## loader.env
+* [How to boot a FreeBSD system in any partitions with loader.efi](https://nofu.jp/wiki/en/blog/2021/2021-01-09)
+* https://github.com/freebsd/freebsd-src/blob/master/stand/efi/loader/main.c  
+```
+read_loader_env("LoaderEnv", "/efi/freebsd/loader.env", false);
+```
+
+## memo
+https://www.freebsd.org/cgi/man.cgi?loader(8)
