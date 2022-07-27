@@ -203,4 +203,7 @@ read_loader_env("LoaderEnv", "/efi/freebsd/loader.env", false);
 ```
 
 ## memo
-https://www.freebsd.org/cgi/man.cgi?loader(8)
+* https://www.freebsd.org/cgi/man.cgi?loader(8)
+```
+freebsd-riscv/stand/defaults/loader.conf
+```
