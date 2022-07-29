@@ -210,7 +210,7 @@ $ sudo mdconfig -d -u 0
 read_loader_env("LoaderEnv", "/efi/freebsd/loader.env", false);
 ```
 ### loader.conf
-* https://www.freebsd.org/cgi/man.cgi?loader(8)
+* https://www.freebsd.org/cgi/man.cgi?loader.conf(5)
 ```
 freebsd-riscv/stand/defaults/loader.conf
 riscv-world/boot/defaults/loader.conf
