@@ -200,7 +200,7 @@ $ sudo mdconfig -d -u 0
 *Please flash "riscv.img" to Micro SD Card with balenaEtcher.
 ```
 
-## Reference
+## Memo
 * [FreeBSD/RISC-V and Device Drivers](https://people.freebsd.org/~br/freebsd_riscv.pdf)
 * https://wiki.freebsd.org/FlattenedDeviceTree
 ### loader.env
