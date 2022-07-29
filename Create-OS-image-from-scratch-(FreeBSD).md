@@ -7,7 +7,7 @@ I'm trying to boot with DevTerm R-01.
 First, goal is to boot.  
 Next, we plan to port device drivers and so on.  
 
-It was a little successful. :D  
+It was a little more successful!. :D   
 [[Connect with USB UART]]  
 [![DevTerm R-01: Create OS image from scratch (FreeBSD)](https://img.youtube.com/vi/aqiG22UF5c0/0.jpg)](https://www.youtube.com/watch?v=aqiG22UF5c0)  
  
