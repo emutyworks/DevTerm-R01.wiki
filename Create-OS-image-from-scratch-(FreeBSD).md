@@ -16,7 +16,6 @@ It was a little successful. :D
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * https://wiki.freebsd.org/riscv/QEMU
 * https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
-* https://github.com/tekkamanninja/opensbi
 ```
 *This procedure was done with Ubuntu 22.04(Windows 10 Pro/Hyper-V).
 
@@ -26,9 +25,16 @@ $ sudo apt install -y gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-user
 $ sudo apt install -y build-essential bison flex swig python3-dev libssl-dev bzip2 libncurses5-dev libncursesw5-dev
 
 - SPL(Boot0)
+*https://lists.freebsd.org/archives/freebsd-riscv/2022-February/000154.html
+
 $ git clone https://github.com/smaeul/sun20i_d1_spl
 $ cd sun20i_d1_spl
 $ git checkout origin/mainline
+$ vi arch/riscv/cpu/riscv64/mmu.c b/arch/riscv/cpu/riscv64/mmu.c
+----------
+-        csr_set(CSR_MXSTATUS, 0x638000);
++        csr_set(CSR_MXSTATUS, 0x438000);
+----------
 $ make CROSS_COMPILE=riscv64-linux-gnu- p=sun20iw1p1 mmc
 $ cd ..
 
@@ -45,7 +51,7 @@ $ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_defconfig
 $ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
 ----------
 Deveice Drivers --->
-  MMC Host controller Support  --->
+  MMC Host controller Support --->
     [*] Poll for broken card detection case
 ----------
 $ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv u-boot.bin u-boot.dtb
@@ -139,7 +145,6 @@ $ sudo make TARGET_ARCH=riscv64 buildworld
 $ sudo make TARGET_ARCH=riscv64 buildkernel
 
 - Create root partition
-$ cd freebsd-riscv
 $ export DESTDIR=$HOME/riscv-world
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installworld
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
@@ -195,15 +200,18 @@ $ sudo mdconfig -d -u 0
 *Please flash "riscv.img" to Micro SD Card with balenaEtcher.
 ```
 
-## loader.env
+## Reference
+* [FreeBSD/RISC-V and Device Drivers](https://people.freebsd.org/~br/freebsd_riscv.pdf)
+* https://wiki.freebsd.org/FlattenedDeviceTree
+### loader.env
 * [How to boot a FreeBSD system in any partitions with loader.efi](https://nofu.jp/wiki/en/blog/2021/2021-01-09)
 * https://github.com/freebsd/freebsd-src/blob/master/stand/efi/loader/main.c  
 ```
 read_loader_env("LoaderEnv", "/efi/freebsd/loader.env", false);
 ```
-
-## memo
+### loader.conf
 * https://www.freebsd.org/cgi/man.cgi?loader(8)
 ```
 freebsd-riscv/stand/defaults/loader.conf
+riscv-world/boot/defaults/loader.conf
 ```
