@@ -6,8 +6,7 @@ Remove R15 and R16. :D
 <a target="_blank" href="https://pbs.twimg.com/media/FZJLqDaVsAA0jL9?format=jpg&name=large"><img src="https://pbs.twimg.com/media/FZJLqDaVsAA0jL9?format=jpg&name=large" width="600"></a>  
 <a target="_blank" href="https://pbs.twimg.com/media/FZJLqw7UcAEJsgJ?format=png&name=large"><img src="https://pbs.twimg.com/media/FZJLqw7UcAEJsgJ?format=png&name=large" width="600"></a>  
 [DevTerm/Schematics/clockwork_DevTerm_Ext_Schematic.pdf](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/clockwork_DevTerm_Ext_Schematic.pdf)  
-<a target="_blank" href="https://pbs.twimg.com/media/FZJLpDxVsAEJ6CL?format=png&name=large"><img src="https://pbs.twimg.com/media/FZJLpDxVsAEJ6CL?format=png&name=large" width="600"></a>  
-
+<img src="https://pbs.twimg.com/media/FZJSKzcUcAMlvnP?format=png&name=small" width="600">
 
 
 ## Connect with USB-UART
