@@ -1,3 +1,8 @@
+## How to input with USB-UART
+* DevTerm R-01 Ext Board UART is read only?  
+https://forum.clockworkpi.com/t/devterm-r-01-ext-board-uart-is-read-only/8704
+
+## Connect with USB-UART
 [Cablecc USB 2.0 (Type-A - Micro-B) Data Flat Slim FPC Cable (20cm)](https://amazon.co.jp/gp/product/B095LV3Q9P/)  
 <a target="_blank" href="https://pbs.twimg.com/media/FXxaFO4VEAEcJCP?format=jpg&name=small"><img src="https://pbs.twimg.com/media/FXxaFO4VEAEcJCP?format=jpg&name=small" width="400"></a>  
 115200bps 8/N/1  
