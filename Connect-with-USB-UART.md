@@ -3,11 +3,10 @@
 https://forum.clockworkpi.com/t/devterm-r-01-ext-board-uart-is-read-only/8704
 
 Remove R15 and R16. :D  
-<a target="_blank" href="https://pbs.twimg.com/media/FZJLqDaVsAA0jL9?format=jpg&name=large"><img src="https://pbs.twimg.com/media/FZJLqDaVsAA0jL9?format=jpg&name=large" width="600"></a>  
-<a target="_blank" href="https://pbs.twimg.com/media/FZJLqw7UcAEJsgJ?format=png&name=large"><img src="https://pbs.twimg.com/media/FZJLqw7UcAEJsgJ?format=png&name=large" width="600"></a>  
+<a target="_blank" href="https://pbs.twimg.com/media/FZJTcq_VQAA0NF-?format=jpg&name=large"><img src="https://pbs.twimg.com/media/FZJTcq_VQAA0NF-?format=jpg&name=large" width="400"></a>  
+<a target="_blank" href="https://pbs.twimg.com/media/FZJTdxoVsAArIca?format=png&name=large"><img src="https://pbs.twimg.com/media/FZJTdxoVsAArIca?format=png&name=large" width="400"></a>  
 [DevTerm/Schematics/clockwork_DevTerm_Ext_Schematic.pdf](https://github.com/clockworkpi/DevTerm/blob/main/Schematics/clockwork_DevTerm_Ext_Schematic.pdf)  
-<img src="https://pbs.twimg.com/media/FZJSKzcUcAMlvnP?format=png&name=small" width="600">
-
+<img src="https://pbs.twimg.com/media/FZJTeaEUYAAHvgG?format=png&name=large">  
 
 ## Connect with USB-UART
 [Cablecc USB 2.0 (Type-A - Micro-B) Data Flat Slim FPC Cable (20cm)](https://amazon.co.jp/gp/product/B095LV3Q9P/)  
