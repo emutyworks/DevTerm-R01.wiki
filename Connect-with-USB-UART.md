@@ -1,6 +1,6 @@
 ## How to input with USB-UART
 * DevTerm R-01 Ext Board UART is read only?  
-https://forum.clockworkpi.com/t/devterm-r-01-ext-board-uart-is-read-only/8704
+https://forum.clockworkpi.com/t/devterm-r-01-ext-board-uart-is-read-only/8704/2
 
 Remove R15 and R16. :D  
 <a target="_blank" href="https://pbs.twimg.com/media/FZJTcq_VQAA0NF-?format=jpg&name=large"><img src="https://pbs.twimg.com/media/FZJTcq_VQAA0NF-?format=jpg&name=large" width="400"></a>  
