@@ -1,4 +1,4 @@
-## How to write with USB-UART
+## How to write with USB-UART of DevTerm R-01
 * DevTerm R-01 Ext Board UART is read only?  
 https://forum.clockworkpi.com/t/devterm-r-01-ext-board-uart-is-read-only/8704/2
 
