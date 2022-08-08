@@ -18,7 +18,11 @@ It was a little more successful!. :D
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * https://wiki.freebsd.org/riscv/QEMU
-* https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
+
+<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
+" width="700">  
+(Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
+
 ```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
@@ -191,11 +195,6 @@ $ sudo mdconfig -d -u 0
 
 *Please flash "riscv.img" to Micro SD Card with balenaEtcher.
 ```
-
-<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
-" width="700">  
-(Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
-
 ## Memo
 * [FreeBSD/RISC-V and Device Drivers](https://people.freebsd.org/~br/freebsd_riscv.pdf)
 * https://wiki.freebsd.org/FlattenedDeviceTree
