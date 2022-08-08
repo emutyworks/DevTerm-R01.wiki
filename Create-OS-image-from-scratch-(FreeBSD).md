@@ -23,7 +23,7 @@ It was a little more successful!. :D
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
 - Prepare
-$ sudo pkg install -y git gmake subversion gcc wget\
+$ sudo pkg install -y python3 git gmake subversion gcc wget\
     bison gmp mpfr mpc gawk gsed pkgconf texinfo \
     opensbi u-boot-qemu-riscv64 qemu riscv64-gcc9 riscv64-binutils \
     devel/riscv64-none-elf-gcc riscv64-none-elf-gcc
