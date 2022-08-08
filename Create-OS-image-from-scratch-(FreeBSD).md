@@ -20,71 +20,6 @@ It was a little more successful!. :D
 * https://wiki.freebsd.org/riscv/QEMU
 * https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
 ```
-*This procedure was done with Ubuntu 22.04(Windows 10 Pro/Hyper-V).
-
-- Prepare
-$ sudo apt update
-$ sudo apt install -y gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-user-static
-$ sudo apt install -y build-essential bison flex swig python3-dev libssl-dev bzip2 libncurses5-dev libncursesw5-dev
-
-- SPL(Boot0)
-*https://lists.freebsd.org/archives/freebsd-riscv/2022-February/000154.html
-
-$ git clone https://github.com/smaeul/sun20i_d1_spl
-$ cd sun20i_d1_spl
-$ git checkout origin/mainline
-$ vi arch/riscv/cpu/riscv64/mmu.c b/arch/riscv/cpu/riscv64/mmu.c
-----------
--        csr_set(CSR_MXSTATUS, 0x638000);
-+        csr_set(CSR_MXSTATUS, 0x438000);
-----------
-$ make CROSS_COMPILE=riscv64-linux-gnu- p=sun20iw1p1 mmc
-$ cd ..
-
-- OpenSBI
-$ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
-$ cd opensbi
-$ CROSS_COMPILE=riscv64-linux-gnu- PLATFORM=generic FW_PIC=y BUILD_INFO=y make
-$ cd ..
-
-- U-boot
-$ git clone https://github.com/tekkamanninja/u-boot -b allwinner_d1
-$ cd u-boot
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_defconfig
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
-----------
-Deveice Drivers --->
-  MMC Host controller Support --->
-    [*] Poll for broken card detection case
-----------
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv u-boot.bin u-boot.dtb
-
-- Build u-boot.toc1
-$ vi toc1.cfg
-----------
-[opensbi]
-file = fw_dynamic.bin
-addr = 0x40000000
-[dtb]
-file = u-boot.dtb
-addr = 0x44000000
-[u-boot]
-file = u-boot.bin
-addr = 0x4a000000
-----------
-$ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
-$ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
-
-- Transfer this file to FreeBSD
-sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin
-u-boot/u-boot.toc1
-```
-
-<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
-" width="700">  
-(Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
-
-```
 *This procedure was done with FreeBSD 13.1(Windows 10 Pro/Hyper-V).
 
 - Prepare
@@ -104,6 +39,55 @@ $ sudo pkg install -y git gmake subversion gcc wget\
   ----------
   /usr/local/bin/bash
   ----------
+
+- SPL(Boot0)
+*https://lists.freebsd.org/archives/freebsd-riscv/2022-February/000154.html
+
+$ git clone https://github.com/smaeul/sun20i_d1_spl
+$ cd sun20i_d1_spl
+$ git checkout origin/mainline
+$ vi arch/riscv/cpu/riscv64/mmu.c b/arch/riscv/cpu/riscv64/mmu.c
+----------
+-        csr_set(CSR_MXSTATUS, 0x638000);
++        csr_set(CSR_MXSTATUS, 0x438000);
+----------
+$ gmake CROSS_COMPILE=riscv64-none-elf- p=sun20iw1p1 mmc
+$ cd ..
+
+- OpenSBI
+$ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
+$ cd opensbi
+$ gmake CROSS_COMPILE=riscv64-none-elf- PLATFORM=generic FW_PIC=y BUILD_INFO=y
+$ cd ..
+
+- U-boot
+$ git clone https://github.com/tekkamanninja/u-boot -b allwinner_d1
+$ cd u-boot
+$ gmake CROSS_COMPILE=riscv64-none-elf- ARCH=riscv nezha_defconfig
+$ gmake CROSS_COMPILE=riscv64-none-elf- ARCH=riscv menuconfig
+----------
+Deveice Drivers --->
+  MMC Host controller Support --->
+    [*] Poll for broken card detection case
+----------
+$ gmake CROSS_COMPILE=riscv64-none-elf- ARCH=riscv u-boot.bin u-boot.dtb
+
+- Build u-boot.toc1
+$ vi toc1.cfg
+----------
+[opensbi]
+file = fw_dynamic.bin
+addr = 0x40000000
+[dtb]
+file = u-boot.dtb
+addr = 0x44000000
+[u-boot]
+file = u-boot.bin
+addr = 0x4a000000
+----------
+$ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
+$ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
+$ cd ..
 
 - Install External GCC Toolchain
 $ export PREFIX=$HOME/riscv
@@ -154,6 +138,11 @@ $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR distribution
 $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel
 
 $ cd $DESTDIR
+$ vi boot/defaults/loader.conf
+----------
+kern.cam.boot_delay="10000" 
+#vfs.root.mountfrom="ufs:/dev/da0p3"
+----------
 $ echo "/dev/gpt/rootfs         /               ufs     rw,noatime      1       1" >> etc/fstab
 $ echo "/dev/gpt/swapfs         none            swap    sw              0       0" >> etc/fstab
 $ echo "hostname=devtermR01" > etc/rc.conf
@@ -196,12 +185,16 @@ crw-r-----  1 root  operator  0x70 Jul 26 02:47 /dev/md0p2
 crw-r-----  1 root  operator  0x71 Jul 26 02:47 /dev/md0p3
 crw-------  1 root  wheel      0xc Jul 23 20:36 /dev/mdctl
 ----------
-$ sudo dd if=../boot0_sdcard_sun20iw1p1.bin of=/dev/md0 bs=512 seek=16
-$ sudo dd if=../u-boot.toc1 of=/dev/md0 bs=512 seek=32800
+$ sudo dd if=../sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin of=/dev/md0 bs=512 seek=16
+$ sudo dd if=../u-boot/u-boot.toc1 of=/dev/md0 bs=512 seek=32800
 $ sudo mdconfig -d -u 0
 
 *Please flash "riscv.img" to Micro SD Card with balenaEtcher.
 ```
+
+<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
+" width="700">  
+(Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
 
 ## Memo
 * [FreeBSD/RISC-V and Device Drivers](https://people.freebsd.org/~br/freebsd_riscv.pdf)
