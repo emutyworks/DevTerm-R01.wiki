@@ -19,8 +19,8 @@ It was a little more successful!. :D
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * https://wiki.freebsd.org/riscv/QEMU
 
-<img src="https://fedoraproject.org/w/uploads/thumb/d/d6/Build_order_allwinner_nezhe_grub.png/800px-Build_order_allwinner_nezhe_grub.png
-" width="700">  
+<img src="https://fedoraproject.org/w/uploads/thumb/1/18/SD_Allwinner_nezha.png/1024px-SD_Allwinner_nezha.png">  
+
 (Image source) https://fedoraproject.org/wiki/Architectures/RISC-V/Allwinner
 
 ```
