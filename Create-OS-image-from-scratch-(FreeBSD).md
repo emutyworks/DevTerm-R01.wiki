@@ -172,9 +172,13 @@ $ makefs -t msdos \
     efi.part $EFIDIR
 
 - Create Image File
-$ truncate -s 35651584 raw.img
+$ mkdir tmp_raw
+$ makefs -t msdos \
+    -o fat_type=32 -o sectors_per_cluster=1 -o volume_label=RAW \
+    -s 32m \
+    raw.part tmp_raw
 $ mkimg -s gpt -f raw \
-    -p mbr:=raw.img \
+    -p mbr:=raw.part \
     -p efi:=efi.part \
     -p freebsd-ufs/rootfs:=rootfs.ufs \
     -o riscv.img
@@ -183,11 +187,11 @@ $ mkimg -s gpt -f raw \
 $ sudo mdconfig -a -t vnode -f riscv.img -u 0
 $ ls -la /dev/md*
 ----------
-crw-r-----  1 root  operator  0x6d Jul 26 02:47 /dev/md0
-crw-r-----  1 root  operator  0x6f Jul 26 02:47 /dev/md0p1
-crw-r-----  1 root  operator  0x70 Jul 26 02:47 /dev/md0p2
-crw-r-----  1 root  operator  0x71 Jul 26 02:47 /dev/md0p3
-crw-------  1 root  wheel      0xc Jul 23 20:36 /dev/mdctl
+crw-r-----  1 root  operator  0x6e Aug 13 09:51 /dev/md0
+crw-r-----  1 root  operator  0x6f Aug 13 09:51 /dev/md0p1
+crw-r-----  1 root  operator  0x70 Aug 13 09:51 /dev/md0p2
+crw-r-----  1 root  operator  0x71 Aug 13 09:51 /dev/md0p3
+crw-------  1 root  wheel      0xc Aug 13 01:05 /dev/mdctl
 ----------
 $ sudo dd if=../sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin of=/dev/md0 bs=512 seek=16
 $ sudo dd if=../u-boot/u-boot.toc1 of=/dev/md0 bs=512 seek=32800
@@ -209,4 +213,8 @@ read_loader_env("LoaderEnv", "/efi/freebsd/loader.env", false);
 ```
 freebsd-riscv/stand/defaults/loader.conf
 riscv-world/boot/defaults/loader.conf
+```
+### KERNCONF
+```
+freebsd-riscv/sys/riscv/conf/
 ```
