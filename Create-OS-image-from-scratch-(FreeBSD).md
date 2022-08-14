@@ -129,7 +129,7 @@ export XCC=${CROSS_COMPILER_PREFIX}gcc; \
 export XCXX=${CROSS_COMPILER_PREFIX}c++; \
 export XCPP=${CROSS_COMPILER_PREFIX}cpp; \
 export STRIPBIN=${CROSS_COMPILER_PREFIX}strip; \
-export X_COMPILER_TYPE gcc;
+export X_COMPILER_TYPE=gcc;
 $ sudo make TARGET_ARCH=riscv64 buildworld
 
 - Build FreeBSD kernel
