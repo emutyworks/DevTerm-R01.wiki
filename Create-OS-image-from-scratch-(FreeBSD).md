@@ -18,6 +18,7 @@ It was a little more successful!. :D
 * https://wiki.freebsd.org/riscv
 * [FreeBSD on RISC-Vのビルド試行 1(FreeBSD on RISC-V build attempt 1)](https://msyksphinz.hatenablog.com/entry/2016/10/03/020000)
 * https://wiki.freebsd.org/riscv/QEMU
+* https://wiki.freebsd.org/FlattenedDeviceTree
 
 <img src="https://fedoraproject.org/w/uploads/thumb/1/18/SD_Allwinner_nezha.png/1024px-SD_Allwinner_nezha.png">  
 
@@ -52,8 +53,13 @@ $ cd sun20i_d1_spl
 $ git checkout origin/mainline
 $ vi arch/riscv/cpu/riscv64/mmu.c b/arch/riscv/cpu/riscv64/mmu.c
 ----------
--        csr_set(CSR_MXSTATUS, 0x638000);
-+        csr_set(CSR_MXSTATUS, 0x438000);
+#ifdef CFG_USE_MAEE
+<        csr_set(CSR_MXSTATUS, 0x638000);
+---
+>        csr_set(CSR_MXSTATUS, 0x438000);
+#else
+        csr_set(CSR_MXSTATUS, 0x438000);
+#endif
 ----------
 $ gmake CROSS_COMPILE=riscv64-none-elf- p=sun20iw1p1 mmc
 $ cd ..
@@ -115,7 +121,7 @@ $ git submodule update --init --recursive
   $ git submodule update --init --recursive
 
 $ ./configure --prefix=$PREFIX
-$ gmake -j16 freebsd
+$ gmake -j10 freebsd
 $ cd ..
 
 - Get source
@@ -130,9 +136,44 @@ export XCXX=${CROSS_COMPILER_PREFIX}c++; \
 export XCPP=${CROSS_COMPILER_PREFIX}cpp; \
 export STRIPBIN=${CROSS_COMPILER_PREFIX}strip; \
 export X_COMPILER_TYPE=gcc;
-$ sudo make TARGET_ARCH=riscv64 buildworld
+$ sudo make -j10 TARGET_ARCH=riscv64 buildworld -DWITH_FDT
 
 - Build FreeBSD kernel
+$ vi sys/gnu/dts/include/dt-bindings/leds/common.h
+----------
+< #define LED_COLOR_ID_MAX        8
+---
+> #define LED_COLOR_ID_MULTI    8
+> #define LED_COLOR_ID_RGB      9
+> #define LED_COLOR_ID_MAX      10
+----------
+
+$ vi sys/riscv/conf/GENERIC
+----------
+# Flattened Device Tree
+options         FDT
+< makeoptions     MODULES_EXTRA+="dtb/sifive"
+
+# SiFive device drivers
+< device          fu540spi
+< include         "../sifive/std.sifive"
+---
+> #makeoptions     MODULES_EXTRA+="dtb/sifive"
+> makeoptions    FDT_DTS_FILE=sun20i-d1-nezha.dts
+> options        FDT_DTB_STATIC
+
+# SiFive device drivers
+> #device          fu540spi
+> #include         "../sifive/std.sifive"
+----------
+
+$ mkdir -p sys/gnu/dts/riscv/allwinner
+$ cp ../u-boot/arch/riscv/dts/sun20i-d1-nezha.dts sys/gnu/dts/riscv/allwinner/
+$ cp ../u-boot/arch/riscv/dts/sun20i-d1.dtsi sys/gnu/dts/riscv/allwinner/
+$ cp ../u-boot/include/dt-bindings/clock/sun20i-d1-*.h sys/gnu/dts/include/dt-bindings/clock/
+$ cp ../u-boot/include/dt-bindings/reset/sun20i-d1-*.h sys/gnu/dts/include/dt-bindings/reset/
+$ cp ../u-boot/include/dt-bindings/mailbox/sun20i-d1-*.h sys/gnu/dts/include/dt-bindings/mailbox/
+$ cp ../u-boot/include/dt-bindings/clock/sun50i-rtc.h sys/gnu/dts/include/dt-bindings/clock/
 $ sudo make TARGET_ARCH=riscv64 buildkernel
 
 - Create root partition
@@ -144,7 +185,6 @@ $ make TARGET_ARCH=riscv64 -DNO_ROOT DESTDIR=$DESTDIR installkernel
 $ cd $DESTDIR
 $ vi boot/defaults/loader.conf
 ----------
-kern.cam.boot_delay="10000" 
 #vfs.root.mountfrom="ufs:/dev/da0p3"
 ----------
 $ echo "/dev/gpt/rootfs         /               ufs     rw,noatime      1       1" >> etc/fstab
@@ -201,7 +241,6 @@ $ sudo mdconfig -d -u 0
 ```
 ## Memo
 * [FreeBSD/RISC-V and Device Drivers](https://people.freebsd.org/~br/freebsd_riscv.pdf)
-* https://wiki.freebsd.org/FlattenedDeviceTree
 ### loader.env
 * [How to boot a FreeBSD system in any partitions with loader.efi](https://nofu.jp/wiki/en/blog/2021/2021-01-09)
 * https://github.com/freebsd/freebsd-src/blob/master/stand/efi/loader/main.c  
@@ -213,8 +252,4 @@ read_loader_env("LoaderEnv", "/efi/freebsd/loader.env", false);
 ```
 freebsd-riscv/stand/defaults/loader.conf
 riscv-world/boot/defaults/loader.conf
-```
-### KERNCONF
-```
-freebsd-riscv/sys/riscv/conf/
 ```
