@@ -11,7 +11,6 @@
 * [cuu/last_linux-5.4](https://github.com/cuu/last_linux-5.4)
 
 Patch
-* [DevTerm/Code/kernel](https://github.com/clockworkpi/DevTerm/tree/main/Code/kernel)
 * [DevTerm/Code/patch/d1](https://github.com/clockworkpi/DevTerm/tree/main/Code/patch/d1)
 
 ## Schematics
