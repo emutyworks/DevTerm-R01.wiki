@@ -8,11 +8,8 @@ First, goal is to boot.
 Next, we plan to port device drivers and so on.  
 
 It was a little more successful!. :D   
-[[Connect with USB UART]]  
-[![DevTerm R-01: Create OS image from scratch (FreeBSD)](https://img.youtube.com/vi/aqiG22UF5c0/0.jpg)](https://www.youtube.com/watch?v=aqiG22UF5c0)  
 [How to write with USB-UART of DevTerm R-01](https://github.com/emutyworks/DevTerm-R01/wiki/Connect-with-USB-UART)  
-<a target="_blank" href="https://pbs.twimg.com/media/FZQl8waUEAA7SPS?format=png&name=large
-"><img src="https://pbs.twimg.com/media/FZQl8waUEAA7SPS?format=png&name=large" width="600"></a>  
+[![DevTerm R-01: Create OS image from scratch (FreeBSD)](https://img.youtube.com/vi/aqiG22UF5c0/0.jpg)](https://www.youtube.com/watch?v=aqiG22UF5c0)  
 
 ## Build kernel and boot with DevTerm R-01
 * https://wiki.freebsd.org/riscv
