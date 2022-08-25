@@ -14,20 +14,20 @@ automake patch gettext-devel
 
 - SPL(Boot0)
 $ git clone https://github.com/smaeul/sun20i_d1_spl
-$ cd sun20i_d1_spl
+$ pushd sun20i_d1_spl
 $ git checkout origin/mainline
 $ make CROSS_COMPILE=riscv64-linux-gnu- p=sun20iw1p1 mmc
-$ cd ..
+$ popd
 
 - OpenSBI
 $ git clone https://github.com/tekkamanninja/opensbi -b allwinner_d1
-$ cd opensbi
+$ pushd opensbi
 $ CROSS_COMPILE=riscv64-linux-gnu- PLATFORM=generic FW_PIC=y BUILD_INFO=y make
-$ cd ..
+$ popd
 
 - U-boot
 $ git clone https://github.com/tekkamanninja/u-boot -b allwinner_d1
-$ cd u-boot
+$ pushd u-boot
 $ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_defconfig
 $ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
 ----------
@@ -52,51 +52,16 @@ addr = 0x4a000000
 ----------
 $ cp ../opensbi/build/platform/generic/firmware/fw_dynamic.bin .
 $ tools/mkimage -T sunxi_toc1 -d toc1.cfg u-boot.toc1
-$ cd ..
-
-- Build Linux Kernel for D1
-$ git clone https://github.com/tekkamanninja/linux.git
-$ cd linux
-$ git checkout origin/allwinner_nezha_d1_devel
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_fedora_defconfig
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
-
-- Create disk image file
-$ sudo dd if=/dev/zero bs=4194304 count=1024 of=disk.img
-$ sudo echo -e "o\nn\np\n2\n69632\n319487\nn\np\n3\n319488\n1320959\nn\np\n4\n1320960\n\n\nt\n2\nc\na\n3\n\nw" | sudo fdisk disk.img
-$ sudo fdisk -l disk.img
-----------
-Device     Boot   Start     End Sectors  Size Id Type
-disk.img2         69632  319487  249856  122M  c W95 FAT32 (LBA)
-disk.img3  *     319488 1320959 1001472  489M 83 Linux
-disk.img4       1320960 8388607 7067648  3.4G 83 Linux
-----------
-
-- Format disk
-$ d=$(sudo losetup --show -f -P disk.img)
-$ sudo mkfs.vfat ${d}p2
-$ sudo mkfs.ext4 ${d}p3
-$ sudo mkfs.ext4 ${d}p4
-
-- Make OS image
-$ sudo dd if=../sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin of=${d} bs=512 seek=16
-$ sudo dd if=../u-boot/u-boot.toc1 of=${d} bs=512 seek=32800
-
-$ sudo mkdir -p /mnt/p2 /mnt/p3 /mnt/p4
-$ sudo mount ${d}p2 /mnt/p2; \
-sudo mount ${d}p3 /mnt/p3; \
-sudo mount ${d}p4 /mnt/p4;
-$ export EFI_DIR=/mnt/p2; \
-export GRUB_INFO_DIR=/mnt/p3; \
-export RISCV_ROOTFS=/mnt/p4;
-
-$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv
-$ sudo make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv INSTALL_PATH=${GRUB_INFO_DIR} zinstall
-$ sudo make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv INSTALL_MOD_PATH=${RISCV_ROOTFS} modules_install
-$ sudo cp arch/riscv/boot/dts/allwinner/sun20i-d1-nezha.dtb ${GRUB_INFO_DIR}
+$ popd
 
 - Build grubriscv64.efi
-$ sudo vi ${GRUB_INFO_DIR}/grub.cfg
+$ mkdir -p build/efi build/grub build/rootfs
+$ export EFI_DIR=$HOME/build/efi; \
+export GRUB_INFO_DIR=$HOME/build/grub; \
+export RISCV_ROOTFS=$HOME/build/rootfs;
+
+$ pushd ${GRUB_INFO_DIR}
+$ sudo vi grub.cfg
 ----------
 set default=0
 set timeout_style=menu
@@ -105,22 +70,24 @@ set timeout=3
 set debug="linux,loader,mm"
 set term="vt100"
 
-menuentry 'Fedora vmlinuz-5.16.0' {
-        linux /vmlinuz-5.16.0-806546-gaf3f4a1caec1 earlyprintk=sunxi-uart,0x02500000 console=ttyS0,115200 console=tty0 loglevel=8 root=/dev/mmcblk0p4 selinux=0 rhgb LANG=en_US.UTF-8
+menuentry 'Fedora vmlinux-5.16.0' {
+        linux /vmlinuz-5.16.0 earlyprintk=sunxi-uart,0x02500000 console=ttyS0,115200 console=tty0 loglevel=8  root=/dev/mmcblk0p4 selinux=0 rhgb LANG=en_US.UTF-8
         devicetree /sun20i-d1-nezha.dtb
-	initrd /vmlinuz-5.16.0.img
+	initrd /initramfs-5.16.0.img
 }
 ----------
 
-$ sudo mkdir -p ${GRUB_INFO_DIR}/boot
-$ sudo vi ${GRUB_INFO_DIR}/boot/uEnv.txt
+$ sudo mkdir -p boot
+$ sudo vi boot/uEnv.txt
 ----------
-bootcmd=load mmc 0:2 0x58000000 /EFI/fedora/grubriscv64.efi; bootefi 0x58000000
+bootcmd=load mmc 0:2 0x43000000 /EFI/fedora/grubriscv64.efi; bootefi 0x43000000
 bootcmd_mmc0=devnum=0; run mmc_boot
 ----------
+$ sudo ln -s boot/uEnv.txt uEnv.txt
+$ popd
 
 $ git clone git://git.savannah.gnu.org/grub.git
-$ cd grub
+$ pushd grub
 $ git remote add github.com_tekkamanninja https://github.com/tekkamanninja/grub.git
 $ git fetch github.com_tekkamanninja
 $ git checkout github.com_tekkamanninja/riscv_devel_Nikita_V3
@@ -135,21 +102,78 @@ export GRUB_UEFI_IMAGE_MODULES_RISCV="acpi adler32 affs afs afsplitter all_video
 export GRUB_MKIMAGE_ARG_RISCV="-c ${GRUB_DEFAULT_CFG_RISCV} ${GRUB_UEFI_IMAGE_MODULES_RISCV}"
 
 $ git config --global http.postBuffer 524288000
-git config --global core.compression 0
+$ git config --global core.compression 0
 $ ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- ./bootstrap
 $ ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- ./autogen.sh
 $ ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- ./configure ${GRUB_BUILD_CONFIG}
-$ sudo ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- make install
-$ cd ${GRUB_INSTALL_DIR}
-$ sudo ./bin/grub-mkimage -v \
+$ ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- make install
+$ pushd ${GRUB_INSTALL_DIR}
+$ ./bin/grub-mkimage -v \
                    -o ${GRUB_BINARY_NAME_RISCV} \
                    -O  ${GRUB_BINARY_FORMAT_RISCV} \
                    -p ${GRUB_PREFIX_DIR_RISCV}  \
                    ${GRUB_MKIMAGE_ARG_RISCV}
 
-$ sudo mkdir -p ${EFI_DIR}/EFI/fedora/
-$ sudo cp ${RISCV_ROOTFS}/grubriscv64.efi ${EFI_DIR}/EFI/fedora/
-$ cd ~
+$ mkdir -p ${EFI_DIR}/EFI/fedora/
+$ cp grubriscv64.efi ${EFI_DIR}/EFI/fedora/
+$ popd
+$ popd
+
+- Build Linux Kernel for D1
+$ git clone https://github.com/tekkamanninja/linux.git
+$ pushd linux
+$ git checkout origin/allwinner_nezha_d1_devel_5.16
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv nezha_fedora_defconfig
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv menuconfig
+$ make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv
+
+- Install
+$ sudo make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv INSTALL_PATH=${GRUB_INFO_DIR} zinstall
+$ sudo make CROSS_COMPILE=riscv64-linux-gnu- ARCH=riscv INSTALL_MOD_PATH=${RISCV_ROOTFS} modules_install
+
+$ pushd /lib/modules/
+$ sudo ln -s ${RISCV_ROOTFS}/lib/modules/5.16.0-806546-gaf3f4a1caec1 5.16.0-806546-gaf3f4a1caec1
+$ sudo mkinitrd --force ${GRUB_INFO_DIR}/initramfs-5.16.0.img 5.16.0-806546-gaf3f4a1caec1
+$ popd
+
+$ sudo cp arch/riscv/boot/dts/allwinner/sun20i-d1-nezha.dtb ${GRUB_INFO_DIR}
+$ pushd ${GRUB_INFO_DIR}
+$ ls -la vmlinuz*
+----------
+-rw-r--r--. 1 root root 9090468 Aug 25 18:35 vmlinuz-5.16.0-806546-gaf3f4a1caec1
+----------
+$ sudo ln -s vmlinuz-5.16.0-806546-gaf3f4a1caec1 vmlinuz-5.16.0
+$ popd
+$ popd
+
+- Create disk image file
+$ sudo dd if=/dev/zero bs=4194304 count=1024 of=disk.img
+$ sudo echo -e "o\nn\np\n2\n69632\n319487\nn\np\n3\n319488\n1320959\nn\np\n4\n1320960\n\n\nt\n2\nc\na\n3\n\nw" | sudo fdisk disk.img
+$ sudo fdisk -l disk.img
+----------
+Device     Boot   Start     End Sectors  Size Id Type
+disk.img2         69632  319487  249856  122M  c W95 FAT32 (LBA)
+disk.img3  *     319488 1320959 1001472  489M 83 Linux
+disk.img4       1320960 8388607 7067648  3.4G 83 Linux
+----------
+
+$ d=$(sudo losetup --show -f -P disk.img)
+$ sudo mkfs.vfat ${d}p2
+$ sudo mkfs.ext4 ${d}p3
+$ sudo mkfs.ext4 ${d}p4
+
+- Make OS image
+$ sudo mkdir -p /mnt/p2 /mnt/p3 /mnt/p4
+$ sudo mount ${d}p2 /mnt/p2; \
+sudo mount ${d}p3 /mnt/p3; \
+sudo mount ${d}p4 /mnt/p4;
+
+$ sudo cp -R ${EFI_DIR}/* /mnt/p2
+$ sudo cp -R ${GRUB_INFO_DIR}/* /mnt/p3
+$ sudo cp -R ${RISCV_ROOTFS}/* /mnt/p4
+$ sudo dd if=sun20i_d1_spl/nboot/boot0_sdcard_sun20iw1p1.bin of=${d} bs=512 seek=16
+$ sudo dd if=u-boot/u-boot.toc1 of=${d} bs=512 seek=32800
+
 $ sudo umount /mnt/p2 /mnt/p3 /mnt/p4
 $ sudo losetup -d $d
 
