@@ -17,7 +17,7 @@ $ mkdir -p build/efi build/grub build/rootfs build/modules
 $ export EFI_DIR=$HOME/build/efi; \
 export GRUB_INFO_DIR=$HOME/build/grub; \
 export RISCV_ROOTFS=$HOME/build/rootfs; \
-export MODULES_DIR=$HOME/build/modules; \
+export MODULES_DIR=$HOME/build/modules;
 
 $ git clone https://github.com/tekkamanninja/linux.git
 $ pushd linux
