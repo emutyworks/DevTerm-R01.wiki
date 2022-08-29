@@ -1,7 +1,7 @@
 [[Build kernel and boot with QEMU]]
 
 ##
-*This is a memorandum of trial and error.  
+*This is a memorandum of trial and error. Still on the way. This procedure does not boot.
 
 I'm trying to boot with DevTerm R-01.  
 First, goal is to boot.  
